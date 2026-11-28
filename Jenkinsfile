@@ -13,7 +13,7 @@ pipeline {
         }
         stage('Build'){
             steps{
-                sh 'mvn -B -ntp clean package -DskipTests'
+               sh 'MAVEN_OPTS="-Xmx256m" mvn -B -ntp clean package -DskipTests'
             }
         }
         stage('Build Docker Image'){

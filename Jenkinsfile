@@ -6,11 +6,7 @@ pipeline {
     }
 
     stages{
-        stage('checkout'){
-            steps{
-                git branch:'main',url:'https://github.com/rohanshinde2004/Docker-Jenkins-Project.git'
-            }
-        }
+        
         stage('Build'){
             steps{
                sh 'MAVEN_OPTS="-Xmx256m" mvn -B -ntp clean package -DskipTests'
@@ -18,7 +14,7 @@ pipeline {
         }
         stage('Build Docker Image'){
             steps{
-                sh 'docker build -t java-maven-app:v1 ./src'
+                sh 'docker build -t java-maven-app:v1 .'
             }
         }
         stage('Deploy Container'){

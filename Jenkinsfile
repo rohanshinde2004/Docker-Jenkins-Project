@@ -18,7 +18,7 @@ pipeline {
         }
         stage('Build Docker Image'){
             steps{
-                sh 'docker build -t java-maven-app:v1'
+                sh 'docker build -t java-maven-app:v1 ./src'
             }
         }
         stage('Deploy Container'){

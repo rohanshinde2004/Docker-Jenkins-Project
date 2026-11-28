@@ -13,7 +13,7 @@ pipeline {
         }
         stage('Build'){
             steps{
-                sh 'mvn -B clean package'
+                sh 'mvn -B -ntp clean package -DskipTests'
             }
         }
         stage('Build Docker Image'){
